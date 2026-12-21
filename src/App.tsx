@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { CaseStudyDrawer } from './components/CaseStudyDrawer';
 import { DotGlobe } from './components/DotGlobe';
+import { GitHubGraph } from './components/GitHubGraph';
 import { Navbar } from './components/Navbar';
 import { ProjectCardVisual } from './components/ProjectCardVisual';
 import { ResumeModal, ResumeSheetContent } from './components/ResumeModal';
@@ -506,6 +507,9 @@ function PortfolioShell() {
             )}
           </div>
         </section>
+
+        {/* LIVE GITHUB CONTRIBUTION GRAPH */}
+        {profile.socials.github && <GitHubGraph githubUrl={profile.socials.github} />}
 
         {/* EXPERIENCE & EDUCATION TIMELINE */}
         <section id="experience" className="scroll-mt-24 border-b border-white/10 py-14 sm:py-20 lg:py-24">
