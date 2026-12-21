@@ -1,0 +1,6 @@
+{
+  "name": ".anand — Full-Stack Software Engineer Portfolio",
+  "description": "An obsidian-dark hairline-grid portfolio for a full-stack software engineer featuring an interactive 3D dot-matrix globe, filterable case studies, experience timeline, writing reader, printable resume, and inline content editing.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
