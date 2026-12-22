@@ -142,6 +142,18 @@ export function WritingsPage({
                   </blockquote>
                 );
               }
+              if (block.type === 'list' && block.items && block.items.length > 0) {
+                return (
+                  <ul key={index} className="space-y-2.5 text-[15.5px] leading-[1.7] text-[#C4C4CC]">
+                    {block.items.map((item, idx) => (
+                      <li key={idx} className="flex gap-3">
+                        <span className="mt-1 font-mono text-xs text-[#FF3B30] shrink-0">–</span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                );
+              }
               return (
                 <p key={index} className="text-[15.5px] leading-[1.75] text-[#C4C4CC]">
                   {block.content}

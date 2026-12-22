@@ -101,9 +101,10 @@ export interface CertificationItem {
 }
 
 export interface ArticleBlock {
-  type: 'heading' | 'paragraph' | 'code' | 'quote';
+  type: 'heading' | 'paragraph' | 'code' | 'quote' | 'list';
   content: string;
   language?: string;
+  items?: string[];
 }
 
 export interface Article {

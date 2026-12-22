@@ -252,6 +252,93 @@ export const DEFAULT_PORTFOLIO: PortfolioData = {
   ],
   articles: [
     {
+      id: 'art-infosys-rejection-lessons',
+      title: "I got rejected by Infosys. Here's exactly what went wrong, and what I'm changing.",
+      date: '2026-12-22',
+      readTime: '3 min read',
+      topic: 'Career & Interviews',
+      excerpt:
+        "About a month and a half ago, I went through the Infosys hiring process. I didn't get the offer, but I learned more from this rejection than from many of my wins.",
+      blocks: [
+        {
+          type: 'paragraph',
+          content:
+            "About a month and a half ago, I went through the Infosys hiring process. I didn't get the offer, but I learned more from this rejection than from many of my wins.",
+        },
+        {
+          type: 'heading',
+          content: 'Round 1: DSA assessment (at the test center)',
+        },
+        {
+          type: 'paragraph',
+          content:
+            'I fully solved one problem (12/12 test cases) and partially solved the other (8/12). That was enough to get the interview mail. I was excited.',
+        },
+        {
+          type: 'heading',
+          content: 'Round 2: Interview',
+        },
+        {
+          type: 'paragraph',
+          content:
+            'The interviewer handed me their own laptop and gave me an easy-to-medium, map-based problem in C++. I had 25 minutes.',
+        },
+        {
+          type: 'paragraph',
+          content:
+            "Then my mind went blank. I forgot how to iterate over a map. A basic thing I had used before, gone, and I couldn't solve it.",
+        },
+        {
+          type: 'paragraph',
+          content: 'After that, the questions kept coming:',
+        },
+        {
+          type: 'list',
+          content: '',
+          items: [
+            '"Draw the architecture diagram of your project."',
+            '"Do you know system design?" (Honestly, no.)',
+            '"What is the factory design pattern?" (Never learned it.)',
+            '"What are the SOLID principles?" (Didn\'t know those either.)',
+            '"What are promises in JavaScript? Write the syntax."',
+            "Basics of machine learning (which wasn't even on my resume)",
+          ],
+        },
+        {
+          type: 'paragraph',
+          content:
+            "When it ended, I asked for feedback. It was direct: practice competitive programming, because you couldn't solve the map problem. Overall feedback: negative.",
+        },
+        {
+          type: 'quote',
+          content: "It stung, but I'm grateful I asked.",
+        },
+        {
+          type: 'heading',
+          content: 'What I learned',
+        },
+        {
+          type: 'list',
+          content: '',
+          items: [
+            "Passing the online test doesn't mean you're interview-ready. Revise core DSA basics regularly, including language syntax like STL containers, not just hard problems.",
+            "System design, design patterns, and SOLID principles matter, even for fresher roles. I was building projects without knowing the vocabulary interviewers use to evaluate them. I'm learning them now.",
+            'Expect the unexpected. Interviewers will test the edges of your knowledge, so be ready to say "I don\'t know this yet" calmly and move on.',
+          ],
+        },
+        {
+          type: 'paragraph',
+          content:
+            "I'm not discouraged. I now know exactly what to fix, and I'm already working on it.",
+        },
+        {
+          type: 'paragraph',
+          content:
+            "Have you ever blanked on something basic in an interview? How did you recover? Feel free to reach out through the contact section—I'd love to learn from your stories.",
+        },
+      ],
+    },
+    {
       id: 'art-ai-coding-rigor',
       title: 'Shipping Faster Without Losing Rigor with AI Coding Workflows',
       date: '2026-08-18',
