@@ -175,26 +175,30 @@ function PortfolioShell() {
 
     setContactSending(true);
     try {
-      const response = await fetch(
-        `https://formsubmit.co/ajax/${encodeURIComponent(profile.email)}`,
-        {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Accept: 'application/json',
-          },
-          body: JSON.stringify({
-            name: contactName.trim(),
-            email: contactEmail.trim(),
-            message: contactMessage.trim(),
-            _subject: `Portfolio inquiry from ${contactName.trim()}`,
-            _template: 'table',
-          }),
-        }
-      );
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name: contactName.trim(),
+          email: contactEmail.trim(),
+          message: contactMessage.trim(),
+        }),
+      });
 
-      if (!response.ok) {
-        throw new Error('Submission failed');
+      let payload: { ok?: boolean; message?: string } | null = null;
+      try {
+        payload = (await response.json()) as { ok?: boolean; message?: string };
+      } catch {
+        payload = null;
+      }
+
+      if (!response.ok || !payload?.ok) {
+        throw new Error(
+          payload?.message || `Could not send right now. You can email directly at ${profile.email}.`
+        );
       }
 
       addInquiry({
@@ -207,9 +211,11 @@ function PortfolioShell() {
       setContactMessage('');
       setContactSent(true);
       window.setTimeout(() => setContactSent(false), 4500);
-    } catch {
+    } catch (err) {
       setContactError(
-        `Could not send right now. You can email directly at ${profile.email}.`
+        err instanceof Error && err.message
+          ? err.message
+          : `Could not send right now. You can email directly at ${profile.email}.`
       );
     } finally {
       setContactSending(false);
