@@ -5,6 +5,7 @@ import {
   Check,
   Code2,
   Github,
+  Globe,
   Linkedin,
   Mail,
   Phone,
@@ -706,6 +707,17 @@ function PortfolioShell() {
                     >
                       <Code2 className="h-4 w-4 shrink-0 text-[#9CA3AF]" aria-hidden="true" />
                       <span>LeetCode</span>
+                    </a>
+                  )}
+                  {profile.socials.website && (
+                    <a
+                      href={profile.socials.website}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="flex items-center gap-3 text-[#D4D4D8] transition-colors hover:text-white"
+                    >
+                      <Globe className="h-4 w-4 shrink-0 text-[#9CA3AF]" aria-hidden="true" />
+                      <span>{profile.socials.website.replace(/^https?:\/\//, '').replace(/\/+$/, '')}</span>
                     </a>
                   )}
                 </div>

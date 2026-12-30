@@ -5,9 +5,9 @@ export const DEFAULT_PORTFOLIO: PortfolioData = {
     name: 'Anand Kumar',
     wordmark: 'anand',
     roleTitle: 'Software Engineer',
-    kicker: 'Software Engineer · Computer Science · Backend & Full-Stack',
+    kicker: 'Software Engineer · Backend, Full-Stack & Applied AI',
     headline: 'Building backend and full-stack applications that hold up.',
-    bio: 'Software engineer with a background in Computer Science and experience in building backend and full-stack applications. Skilled in debugging from logs, tackling ambiguous problems, and delivering reliable software.',
+    bio: 'Software engineer with a background in Computer Science and experience in building backend and full-stack applications. Currently learning Applied AI and building a TypeScript CLI coding agent. Skilled in debugging from logs, tackling ambiguous problems, and delivering reliable software.',
     location: 'Kolkata, India',
     phone: '+917033626094',
     email: 'anandkumarsaidi2005@gmail.com',
@@ -24,7 +24,7 @@ export const DEFAULT_PORTFOLIO: PortfolioData = {
       linkedin: 'https://linkedin.com/in/anandkumar188',
       leetcode: 'https://leetcode.com/u/anand188/',
       x: '',
-      website: '',
+      website: 'https://anandkumar.xyz',
     },
   },
   globePins: [
@@ -173,6 +173,34 @@ export const DEFAULT_PORTFOLIO: PortfolioData = {
       liveUrl: '',
       repoUrl: 'https://github.com/anandKumar0432/code-judge',
     },
+    {
+      id: 'proj-cli-coding-agent',
+      title: 'CLI Coding Agent',
+      summary:
+        'Currently building a terminal-based coding agent in TypeScript using an OpenAI SDK-compatible interface, with Gemini and Groq as pluggable LLM providers.',
+      category: 'Systems',
+      year: 'In Progress',
+      role: 'Creator & Developer',
+      stack: ['TypeScript', 'Node.js', 'OpenAI SDK', 'Gemini', 'Groq'],
+      imageUrl: '/src/assets/images/project_devshell_1797774177690.jpg',
+      accentCode: 'CA-03',
+      problem:
+        'Using AI editors daily makes it easy to treat coding agents as black boxes. Building one from scratch is the fastest way to understand tool calling, context management, and reliable feedback loops.',
+      architecture:
+        'Built in TypeScript around an OpenAI SDK-compatible client layer so LLM providers like Gemini and Groq can be swapped cleanly through configuration while keeping tool schemas, prompts, and the agent loop provider-agnostic.',
+      outcomes: [
+        { label: 'Language', value: 'TypeScript' },
+        { label: 'Interface', value: 'OpenAI SDK' },
+        { label: 'Providers', value: 'Gemini & Groq' },
+      ],
+      highlights: [
+        'Built in TypeScript with an OpenAI SDK-compatible layer to keep the core agent loop independent of any single model vendor.',
+        'Configured to work with both Gemini and Groq endpoints by swapping base URL, API key, and model name.',
+        'Actively learning Applied AI patterns including tool calling, structured outputs, context management, and log-driven self-correction loops.',
+      ],
+      liveUrl: '',
+      repoUrl: '',
+    },
   ],
   timeline: [
     {
@@ -251,6 +279,71 @@ export const DEFAULT_PORTFOLIO: PortfolioData = {
     },
   ],
   articles: [
+    {
+      id: 'art-applied-ai-cli-coding-agent',
+      title: 'Learning Applied AI by Building a CLI Coding Agent from Scratch',
+      date: '2026-12-30',
+      readTime: '3 min read',
+      topic: 'Applied AI',
+      excerpt:
+        "I'm shifting from just using AI coding tools to understanding how they actually work under the hood—learning Applied AI while building a TypeScript CLI coding agent powered by Gemini and Groq.",
+      blocks: [
+        {
+          type: 'paragraph',
+          content:
+            "After using tools like Cursor and Claude Code during my internship at AshnaAI, I realized I was comfortable using AI workflows, but I didn't really understand what happens beneath the surface when an agent reads a codebase, plans a change, runs a command, and fixes its own mistakes.",
+        },
+        {
+          type: 'paragraph',
+          content:
+            "So right now, I'm learning Applied AI—not by only reading theory, but by building something real alongside it: a CLI coding agent.",
+        },
+        {
+          type: 'heading',
+          content: "What I'm focusing on in Applied AI",
+        },
+        {
+          type: 'list',
+          content: '',
+          items: [
+            'Tool calling & structured outputs: How models reliably request actions (read a file, search code, run a command) instead of just replying with plain text.',
+            'Context management: Keeping track of relevant files, errors, and conversation state without overflowing token limits or losing the plot.',
+            'Feedback loops: Feeding compiler errors, test output, or command logs back into the loop so the agent can self-correct—similar to how I already debug systems from logs.',
+            'Prompting & evaluation: Writing clear system instructions and testing whether changes actually improve reliability instead of guessing.',
+          ],
+        },
+        {
+          type: 'heading',
+          content: 'The stack: TypeScript + OpenAI SDK compatibility',
+        },
+        {
+          type: 'paragraph',
+          content:
+            "I'm building the agent in TypeScript using an OpenAI SDK-compatible interface, with Gemini and Groq as the LLMs. Going the OpenAI-compatible route means the core agent loop, message format, and tool definitions stay decoupled from any single provider—so switching models or comparing speed and reasoning quality becomes a simple config change.",
+        },
+        {
+          type: 'code',
+          language: 'typescript',
+          content: `import OpenAI from 'openai';
+
+// Swap provider via config — same SDK and agent loop
+const client = new OpenAI({
+  apiKey: process.env.LLM_API_KEY,
+  baseURL: process.env.LLM_BASE_URL, // Gemini or Groq OpenAI-compatible endpoint
+});`,
+        },
+        {
+          type: 'quote',
+          content:
+            'Building a coding agent forces you to combine backend fundamentals with Applied AI—clean interfaces, strict validation, and debugging from execution logs.',
+        },
+        {
+          type: 'paragraph',
+          content:
+            "I'll keep updating this as the agent grows and I dig deeper into Applied AI. If you're also exploring Applied AI or building developer tools, feel free to reach out through the contact section—I'd love to compare notes.",
+        },
+      ],
+    },
     {
       id: 'art-infosys-rejection-lessons',
       title: "I got rejected by Infosys. Here's exactly what went wrong, and what I'm changing.",

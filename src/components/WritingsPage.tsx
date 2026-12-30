@@ -40,7 +40,8 @@ export function WritingsPage({
   );
 
   const handleCopyLink = (article: Article) => {
-    const url = `${window.location.origin}/writings/${encodeURIComponent(article.id)}`;
+    const baseUrl = (data.profile.socials.website || window.location.origin).replace(/\/+$/, '');
+    const url = `${baseUrl}/writings/${encodeURIComponent(article.id)}`;
     navigator.clipboard?.writeText(url).catch(() => {});
     setCopied(true);
     notify('Post link copied to clipboard.');
